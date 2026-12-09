@@ -51,7 +51,7 @@ arco-supreme (全局基础) ← 当前模块
 <parent>
     <groupId>dev.dong4j</groupId>
     <artifactId>arco-supreme</artifactId>
-    <version>3.0.0-SNAPSHOT</version>
+    <version>2027.2.28</version>
     <relativePath/>
 </parent>
 ```
@@ -68,11 +68,11 @@ arco-supreme (全局基础) ← 当前模块
 
 ### 3. 版本管理
 
-框架使用 `flatten-maven-plugin` 进行版本管理：
+框架版本采用 `YYYY.M.D`，月、日不补零，例如 `2027.2.28`。父 POM 声明当前版本，子项目从 `global.version` 获取 `revision`，发布时由 `flatten-maven-plugin` 解析。
 
 ```xml
 <properties>
-    <revision>3.0.0-SNAPSHOT</revision>
+    <revision>${global.version}</revision>
 </properties>
 ```
 
@@ -155,12 +155,13 @@ arco-supreme (全局基础) ← 当前模块
 ```xml
 <properties>
     <!-- 全局版本号 -->
-    <global.version>3.0.0-SNAPSHOT</global.version>
+    <global.version>2027.2.28</global.version>
 
     <!-- 可重现构建时间戳 -->
     <outputTimestamp.1.0.0>2025-05-12T00:00:00Z</outputTimestamp.1.0.0>
     <outputTimestamp.2.0.0-SNAPSHOT>2025-08-30T00:00:00Z</outputTimestamp.2.0.0-SNAPSHOT>
     <outputTimestamp.3.0.0-SNAPSHOT>2026-05-19T00:00:00Z</outputTimestamp.3.0.0-SNAPSHOT>
+    <outputTimestamp.2027.2.28>2027-02-28T00:00:00Z</outputTimestamp.2027.2.28>
 </properties>
 ```
 
